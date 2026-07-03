@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1321">
+    <title>Trace Lab</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">Stylus and mouse tracing</p>
+          <h1 id="title">Trace Lab</h1>
+          <p class="lede">Choose letters, numbers, or a custom word. Trace inside the outlines, then press Enter to move on.</p>
+        </div>
+      </section>
+
+      <section class="menu" id="menu" aria-label="Mode selection">
+        <button class="mode-card" data-mode="alphabet" type="button">
+          <span class="mode-name">Alphabet</span>
+          <span class="mode-copy">A to Z, one letter at a time.</span>
+        </button>
+        <button class="mode-card" data-mode="numbers" type="button">
+          <span class="mode-name">Numbers</span>
+          <span class="mode-copy">0 to 9 in order.</span>
+        </button>
+        <button class="mode-card" data-mode="word" type="button">
+          <span class="mode-name">Word</span>
+          <span class="mode-copy">Type any word or sentence and trace every letter.</span>
+        </button>
+      </section>
+
+      <section class="workspace" id="workspace" hidden>
+          <div class="hud">
+            <div>
+              <span class="label">Mode</span>
+              <strong id="modeLabel">Alphabet</strong>
+            </div>
+            <div>
+              <span class="label">Progress</span>
+              <strong id="progressLabel">A / Z</strong>
+            </div>
+            <div class="hud-actions">
+              <button id="backBtn" type="button" class="secondary">Choose again</button>
+              <button id="nextBtn" type="button" class="primary">Next</button>
+              <button id="clearBtn" type="button" class="secondary">Clear trace</button>
+            </div>
+          </div>
+
+        <div class="stage">
+          <div class="stage-top">
+            <h2 id="promptTitle">Trace the letter</h2>
+            <p id="promptCopy">Use your mouse, trackpad, or stylus to trace inside the outline.</p>
+          </div>
+
+          <div class="input-row" id="wordRow" hidden>
+            <label for="wordInput">Your word or sentence</label>
+            <div class="input-inline">
+              <input id="wordInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type a word or sentence">
+              <button id="startWordBtn" type="button">Start</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" aria-label="Tracing canvas">
+            <svg id="outlineLayer" viewBox="0 0 1200 500" aria-hidden="true"></svg>
+            <canvas id="traceCanvas" width="1200" height="500"></canvas>
+          </div>
+
+          <div class="footer-hint">
+            <span>Enter or Next for next</span>
+            <span>C clears the trace</span>
+            <span>Press Esc to return to menu</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="letterTemplate">
+      <div class="letter-box">
+        <svg viewBox="0 0 140 180" class="letter-svg" aria-hidden="true">
+          <text x="70" y="130" text-anchor="middle" class="letter-text"></text>
+        </svg>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
